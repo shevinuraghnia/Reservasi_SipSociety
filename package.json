@@ -1,0 +1,12 @@
+{
+  "name": "cafe-sip-society",
+  "version": "1.0.0",
+  "description": "Sistem Reservasi Meja Berbasis Web - Cafe Sip Society",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

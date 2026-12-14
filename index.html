@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafe Sip Society — Sistem Reservasi Meja</title>
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            coffee: {
+              bg: '#FAF7F2',
+              card: '#FFFFFF',
+              border: '#E7E5E4',
+              espresso: '#451A03',
+              roast: '#3C2A21',
+              amber: '#D97706',
+              gold: '#F59E0B',
+              ticket: '#291509',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="./style.css?v=2" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-amber-950">
+
+  <div id="offline-banner" class="hidden bg-amber-950 text-amber-100 text-xs py-2 px-4 border-b border-amber-800/70">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span>
+          <strong>Mode Offline Lokal:</strong>
+          <span id="offline-banner-reason">Koneksi cloud belum aktif. Data tersimpan sementara di browser ini.</span>
+        </span>
+      </div>
+      <button onclick="resetLocalData()" class="underline hover:text-amber-300 font-medium transition-colors cursor-pointer">
+        Reset Data Lokal
+      </button>
+    </div>
+  </div>
+
+  <div id="app" class="flex-1 flex flex-col"></div>
+  <div id="modal-root" class="fixed inset-0 z-50 hidden"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <script src="./script.js?v=2"></script>
+</body>
+</html>
